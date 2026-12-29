@@ -20,5 +20,5 @@ screens.help = () => user.role === 'comp' // المرافق غير كبير ال
 
 actions.sendAlert = () => { user.alert = true; toast('انرسل التنبيه ✓ (محاكاة)'); }; // يحفظ التنبيه
 actions.seen = () => { user.alert = false; show('home'); }; // يخفي التنبيه
-actions.forgot = () => { document.getElementById('answer').textContent = 'لا تأخذ جرعة زيادة، واسأل الطبيب أو الصيدلي. للطوارئ اتصل 997.'; };
+actions.forgot = () => { document.getElementById('answer').textContent = 'لا تأخذ جرعة زيادة، واسأل الطبيب أو الصيدلي. للطوارئ اتصل 911.'; };
 actions.call = () => toast('جاري الاتصال بالمرافق… (محاكاة)');
