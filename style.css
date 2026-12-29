@@ -1,0 +1,32 @@
+/* الألوان: غيريها من هنا */
+:root { --bg:#e5ebb1; --card:#f9faef; --ink:#1c1c1e; --main:#040320; --soft:#f9faef; --gold:#f1da52; --line:#f1da52; }
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:460px; padding:16px 16px 120px; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif; font-size:1.2rem; line-height:1.6; }
+header, .row { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+header b { color:var(--main); font-size:1.5rem; }
+h1 { font-size:2rem; margin:16px 0 4px; }
+h2 { font-size:1.4rem; margin:24px 0 0; }
+button, input { font:inherit; min-height:56px; border-radius:16px; border:2px solid var(--main); }
+button { background:var(--main); color:#ecf1bc; font-weight:800; padding:8px 20px; cursor:pointer; transition:transform .15s; }
+button:active { transform:scale(.97); } /* حركة الضغط */
+button.alt, button.small { background:var(--card); color:var(--main); }
+button.small { min-height:48px; font-size:1rem; padding:8px 12px; }
+.wide, input { width:100%; margin-top:12px; }
+input { padding:8px 14px; background:var(--card); border-color:var(--line); }
+button:focus-visible, input:focus { outline:4px solid #040320; }
+label { display:block; margin-top:14px; font-weight:700; }
+label input { margin-top:4px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px; margin-top:12px; }
+.hero { background:var(--main); color:#fff; padding:24px; }
+.hero strong { display:block; color:var(--gold); font-size:2.2rem; }
+.bar { height:12px; background:#ffffff40; border-radius:9px; margin-top:12px; overflow:hidden; }
+.bar i { display:block; height:100%; background:var(--gold); }
+#toast:empty { display:none; }
+#toast { position:sticky; top:8px; z-index:2; background:var(--soft); border-radius:14px; padding:12px 16px; font-weight:700; }
+nav { position:fixed; bottom:0; left:0; right:0; max-width:460px; margin:auto; display:flex; gap:6px; padding:10px; background:var(--card); border-top:1px solid var(--line); }
+nav:empty { display:none; }
+nav button { flex:1; background:none; color:var(--ink); border-color:transparent; padding:6px; font-size:.9rem; }
+nav button.on { background:var(--main); color:#fff; }
+nav span { display:block; font-size:1.4rem; }
+.enter { animation:in .3s ease; } /* انتقال سلس */
+@keyframes in { from { opacity:0; transform:translateY(12px); } }

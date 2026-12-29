@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl"> <!-- عربي من اليمين -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عون</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet"> <!-- الخط -->
+<link rel="stylesheet" href="style.css"> <!-- الشكل -->
+</head>
+<body>
+<header><b>♡ عون</b>
+  <div>
+    <button class="small" data-go="read">🔊 اقرأ لي</button>
+    <button class="small" data-go="font">خط أكبر</button>
+  </div>
+</header>
+<p id="toast" role="status"></p> <!-- رسالة التأكيد -->
+<main id="app"></main> <!-- الشاشة -->
+<nav id="nav"></nav> <!-- الشريط السفلي -->
+<script src="app.js"></script> <!-- لازم أول -->
+<script src="screens/start.js"></script>
+<script src="screens/elder.js"></script>
+<script src="screens/lists.js"></script>
+<script src="screens/companion.js"></script>
+<script>show('start');</script> <!-- أول شاشة -->
+</body>
+</html>
