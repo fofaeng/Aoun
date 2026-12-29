@@ -8,6 +8,7 @@ screens.home = () => {
   <div class="card hero">الدواء القادم<strong>${m ? safe(m.n) : 'خلصت أدوية اليوم ✓'}</strong>${m ? time(m.t) : ''}
     <div class="bar"><i style="width:${meds.length ? n / meds.length * 100 : 0}%"></i></div>أخذت ${n} من ${meds.length}</div>
   <h2>أقرب موعد</h2>${appts.length ? apptCard(appts[0], 0) : '<p>ما فيه مواعيد</p>'}
+  ${tiles()}
   ${btn('تغيير المستخدم', 'start', 'wide alt')}`;
 };
 

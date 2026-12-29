@@ -14,7 +14,7 @@ actions.saveMed = () => {
 
 actions.saveAppt = () => {
   if (!val('name') || !val('date') || !val('hour')) return toast('عبّي كل الحقول');
-  appts.push({ n:val('name'), d:val('date'), t:val('hour') });
+  appts.push({ n:val('name'), d:val('date'), t:val('hour'), h:val('hosp'), place:val('place') });
   appts.sort((a, b) => (a.d + a.t).localeCompare(b.d + b.t));
   done('appts', 'انحفظ الموعد');
 };
