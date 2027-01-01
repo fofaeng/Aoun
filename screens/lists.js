@@ -7,6 +7,9 @@ screens.appts = () => `<h1>المواعيد</h1>
   ${appts.map(apptCard).join('')}
   <h2>موعد جديد</h2>
   ${field('name', 'اسم الموعد')}${field('date', 'التاريخ', 'date')}${field('hour', 'الوقت', 'time')}
-  ${btn('حفظ الموعد', 'saveAppt', 'wide')}`;
+  <label>المستشفى (اختياري)<select id="hosp"><option value="">بدون</option>${hospitals.map((h, i) => `<option value="${i}">${h.n}</option>`).join('')}</select></label>
+  ${field('place', 'تفاصيل الموقع: العيادة، المبنى، الدور (اختياري)')}
+  ${btn('حفظ الموعد', 'saveAppt', 'wide')}
+  ${btn('🏥 دليل المستشفيات', 'hospitals', 'wide alt')}`;
 
 actions.toggle = i => { meds[i].done = !meds[i].done; show('meds'); }; // أخذت أو تراجع

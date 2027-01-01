@@ -14,10 +14,10 @@ const day = d => d.toLocaleDateString('ar-SA-u-ca-gregory', { weekday:'long', da
 const time = t => new Date('2026-01-01T' + t).toLocaleTimeString('ar-SA', { hour:'numeric', minute:'2-digit' }); // الوقت
 const toast = text => { document.getElementById('toast').textContent = text; }; // رسالة
 
-const apptCard = (a, i) => `<div class="card row"><div>📅 <b>${safe(a.n)}</b><br>${day(new Date(a.d + 'T00:00'))}، ${time(a.t)}</div>${btn('حذف', 'delAppt', 'alt', i)}</div>`; // بطاقة موعد
+const apptCard = (a, i) => `<div class="card row"><div>📅 <b>${safe(a.n)}</b><br>${day(new Date(a.d + 'T00:00'))}، ${time(a.t)}${a.h !== undefined && a.h !== '' ? `<br>📍 ${hospitals[a.h].n}` : ''}${a.place ? `<br>${safe(a.place)}` : ''}${a.h !== undefined && a.h !== '' ? '<br>' + btn('🗺️ الموقع', 'map', 'alt', a.h) : ''}</div>${btn('حذف', 'delAppt', 'alt', i)}</div>`; // بطاقة موعد
 
 function drawNav() { // الشريط السفلي
-  const tabs = [['home','🏠','اليوم'], ['meds','💊','الأدوية'], ['appts','📅','المواعيد'], user.role === 'comp' ? ['help','🔔','تنبيه'] : ['help','❔','المساعدة']];
+  const tabs = [['home','🏠','اليوم'], ['meds','💊','الأدوية'], ['appts','📅','المواعيد'], ['queue','🎟️','دوري'], user.role === 'comp' ? ['help','🔔','تنبيه'] : ['help','❔','المساعدة']];
   document.getElementById('nav').innerHTML = ['start','gender','link'].includes(current) ? '' :
     tabs.map(([go, icon, name]) => btn(`<span>${icon}</span>${name}`, go, go === current ? 'on' : '')).join('');
 }
@@ -36,18 +36,35 @@ function show(name) { // يعرض شاشة
   }
 }
 
-actions.read = () => { // يقرأ الشاشة بصوت
+// القراءة زر زر: أول ضغطة تقرأ، والثانية تنفذ
+let reading = false, armed = null;
+function speak(text) {
+  speechSynthesis.cancel();
+  const s = new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}|[♡✓]/gu, ''));
+  const v = speechSynthesis.getVoices().filter(v => v.lang.startsWith('ar'));
+  const best = v.find(x => x.name.includes('Natural')) || v[0];
+  if (best) s.voice = best;
+  s.lang = best ? best.lang : 'ar-SA';
+  s.rate = 0.85;
+  speechSynthesis.speak(s);
+}
+actions.read = () => {
   if (!window.speechSynthesis) return toast('المتصفح ما يدعم القراءة');
-  if (speechSynthesis.speaking) return speechSynthesis.cancel(); // ضغطة ثانية توقف
-  const text = document.getElementById('toast').innerText + '. ' + document.getElementById('app').innerText; // نص الشاشة
-  const speech = new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}|[♡✓]/gu, '')); // بدون رموز
-    const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith('ar')); // الأصوات العربية
-  const best = voices.find(v => v.name.includes('Natural') && v.lang === 'ar-SA') || voices.find(v => v.name.includes('Natural')) || voices[0]; // الأوضح
-  if (best) speech.voice = best; // نستخدمه
-  speech.lang = best ? best.lang : 'ar-SA';
-  speech.rate = 0.85; // أبطأ لكبار السن
-  speechSynthesis.speak(speech);
+  player.pause(); reading = !reading; armed = null; speechSynthesis.cancel();
+  document.querySelector('[data-go="read"]').classList.toggle('active', reading);
+  document.querySelectorAll('.armed').forEach(x => x.classList.remove('armed'));
+  toast(reading ? 'اضغط الزر مرة يقرأه، ومرتين ينفذه' : '');
+  if (reading) speak('القراءة تعمل. اضغط الزر مرة لسماعه، ومرة ثانية لتنفيذه');
 };
+document.addEventListener('click', ev => {
+  if (!reading) return;
+  const el = ev.target.closest('[data-go], .card, h1, label');
+  if (!el || el.dataset.go === 'read' || el.classList.contains('dhikr') || el === armed) return;
+  document.querySelectorAll('.armed').forEach(x => x.classList.remove('armed'));
+  armed = el; el.classList.add('armed');
+  speak(el.dataset.say || el.innerText);
+  if (el.dataset.go) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+}, true);
 
 actions.font = () => { // تكبير وتصغير الخط
   user.big = !user.big;
